@@ -1,8 +1,8 @@
 # RIO - Phase 4 M1b Stage 4 Implementation Report
 
-Date: 2026-12-21 (initial Stage 4 implementation); continuation-token authentication correction completed 2026-12-23
+Date: 2026-12-21 (initial Stage 4 implementation); continuation-token authentication correction completed 2026-12-23; M1b closeout synchronization 2026-12-23
 Milestone: Phase 4 M1b Stage 4 - additive IPC v2 experience and follow-up controls
-Status: Stage 4 implemented and automated-tested, including authenticated continuation-token correction; owner manual acceptance has not been performed and M1b is not marked complete.
+Status: Stage 4 implemented and automated-tested, including authenticated continuation-token correction. Independent source review found no blocking defects. Owner manual acceptance is owner-reported evidence: 23/23 `followup-update` assertions passed, including all `followup-update` cases; it was not independently re-executed by the coding agent. Phase 4 M1b is accepted and complete for its approved scope. Supporting evidence: `docs/PHASE_4_M1B_FINAL_CLOSEOUT_AUDIT.md`.
 
 ## A. Summary
 
@@ -73,7 +73,7 @@ Existing Stage 1-3 files, pre-existing staged changes, untracked files and docum
 | Content-free audit keys/details and no objective/summary/text/due/priority/path/secret leakage | Implemented and tested |
 | Unexpected storage errors return generic `storage_error`; logs contain no content/secrets | Implemented and tested |
 | No schema/migration/package/system changes; disposable SQLite tests only | Verified; none introduced |
-| Owner manual black-box acceptance of Stage 4 | Not run; procedure supplied in Stage 4 runbook |
+| Owner manual black-box acceptance of Stage 4 | **Owner-reported pass** (23/23 `followup-update` assertions, including all `followup-update` cases; not independently re-executed by the coding agent); procedure in Stage 4 runbook; see `docs/PHASE_4_M1B_FINAL_CLOSEOUT_AUDIT.md` |
 
 ## D. Dependencies
 
@@ -139,7 +139,7 @@ None from the approved Stage 4 contract. Implementation details that did not reo
 - Required nullable wire keys (`continuationToken`, follow-up `dueUtc`, and correction request summary fields) are explicitly never omitted; optional nullable result fields may be omitted by `ContractJson.Options` (`WhenWritingNull`) as permitted by the contract.
 - Conflict audit event types are implementation-defined as approved: `experience.correct_conflict`, `followup.update_conflict`, and the existing `experience.delete_conflict`.
 - `experience-list` with an unknown `entityId` filter returns a successful empty list and null token (matching filter semantics and tested); `followup-list` with an unknown/deleted/out-of-scope `experienceId` returns `not_found`.
-- No new UI/CLI surface or follow-up/experience create IPC was added. Owner manual checks use the JSON named-pipe procedure in the Stage 4 runbook; owner acceptance is pending.
+- No new UI/CLI surface or follow-up/experience create IPC was added. Owner manual checks use the JSON named-pipe procedure in the Stage 4 runbook; owner manual acceptance was subsequently reported by the owner as 23/23 `followup-update` assertions passed (owner-reported evidence, not independently re-executed by the coding agent; see `docs/PHASE_4_M1B_FINAL_CLOSEOUT_AUDIT.md`).
 - No Git add/commit/push/reset/clean/checkout/stash was performed.
 
 ## I. Security and privacy review
@@ -164,13 +164,13 @@ Not checked:
 
 ## J. Manual black-box testing
 
-None performed by the coding agent in Stage 4 beyond automated disposable-database runtime/IPC and named-pipe tests. The exact owner procedure, disposable-database startup commands, JSON named-pipe client examples, expected results and cleanup steps are in `docs/operations/PHASE_4_M1B_STAGE_4_RUNBOOK.md`.
+None performed by the coding agent in Stage 4 beyond automated disposable-database runtime/IPC and named-pipe tests. The exact owner procedure, disposable-database startup commands, JSON named-pipe client examples, expected results and cleanup steps are in `docs/operations/PHASE_4_M1B_STAGE_4_RUNBOOK.md`. Owner-reported manual acceptance evidence is recorded in `docs/PHASE_4_M1B_FINAL_CLOSEOUT_AUDIT.md`: 23/23 `followup-update` assertions passed, including all `followup-update` cases. This is owner-reported evidence and was not independently re-executed or witnessed by the coding agent.
 
 Automated named-pipe transport coverage was executed as part of `ExperienceStage4IpcTests` (including budgeted pages and sanitized oversized errors) and the existing transport suites in the full test run. Do not point manual checks at the live RIO database or backups.
 
 ## K. Remaining work and risks
 
-- Owner manual black-box acceptance of Stage 4 has not been performed; M1b is not marked complete.
+- Owner manual acceptance of Stage 4 is recorded as owner-reported evidence: 23/23 `followup-update` assertions passed, including all `followup-update` cases; it was not independently re-executed by the coding agent. Phase 4 M1b is accepted and complete for its approved scope; the documented limitations below remain in place and were not fixed by closeout. Supporting evidence: `docs/PHASE_4_M1B_FINAL_CLOSEOUT_AUDIT.md`.
 - No retrievable prior summary version exists inside immutable schema v2 by design. Correction keeps only content-free old/new hashes, changed field names and operation metadata; a future requirement for retrievable historical summaries/text would require an owner-approved schema migration.
 - No UI/CLI experience client and no experience-create or follow-up-create IPC exists in Stage 4; follow-up manual updates require an existing in-scope follow-up (for example from a validated partial agent run or a disposable fixture).
 - Expiry-by-time and completed/dismissed follow-up retention cleanup remain future M5/retention work; `expired` is system-owned and cannot be set through IPC.
@@ -191,7 +191,7 @@ Automated named-pipe transport coverage was executed as part of `ExperienceStage
 | 4. `experience-delete` reuses accepted deletion/tombstone/propagation semantics | Pass | `DeletionPropagationAndIdempotencyWorkThroughIpc`; existing `ExperienceStoreTests` deletion suite in full run |
 | 5. Correction changes only summaries/content hash, preserves verification metadata/children; follow-up matrix, immutable identity, computed version, owner marker, idempotency, content-free audit | Pass | `ExperienceCorrectIpcPreservesProtectedFieldsAndAuditsWithoutContent`, `FollowUpUpdateIpcEnforcesMatrixActorProvenanceIdempotencyAndConcurrency`, `ExperienceStage4StoreTests`, `ExperienceStage4PolicyTests` |
 | 6. No schema/migration/package/live-database/system change; disposable SQLite tests; full suite green with known 2 skips; audit/log leak assertions; `git diff --check` clean | Pass | Diff review; restore/build/tests/diff-check results in section F |
-| 7. Documentation accurately reflects implemented state | Pass | This report, Stage 4 runbook and updated `docs/DEVELOPMENT_STATUS.md` |
+| 7. Documentation accurately reflects implemented state | Pass | This report, Stage 4 runbook, updated `docs/DEVELOPMENT_STATUS.md`, and closeout audit `docs/PHASE_4_M1B_FINAL_CLOSEOUT_AUDIT.md` |
 
 ### Test matrix T1-T25
 

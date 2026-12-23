@@ -1,6 +1,6 @@
 # RIO - Phase 4 M1b Stage 4 Experience and Follow-up IPC Runbook
 
-Status: Stage 4 implemented and automated-tested 2026-12-21; continuation-token authentication correction completed and automated-tested 2026-12-23. Applies to immutable schema v2 only. Related documents: `docs/architecture/PHASE_4_M1B_STAGE_4_SPECIFICATION.md`, `docs/DECISIONS.md` (D-022), `docs/PHASE_4_M1B_STAGE_4_IMPLEMENTATION_REPORT.md`, `docs/DEVELOPMENT_STATUS.md`.
+Status: Stage 4 implemented and automated-tested 2026-12-21; continuation-token authentication correction completed and automated-tested 2026-12-23; M1b closeout recorded 2026-12-23. Independent source review found no blocking defects. Owner manual acceptance is owner-reported evidence: 23/23 `followup-update` assertions passed, including all `followup-update` cases; it was not independently re-executed by the coding agent. Phase 4 M1b is accepted and complete for its approved scope. Applies to immutable schema v2 only. Related documents: `docs/architecture/PHASE_4_M1B_STAGE_4_SPECIFICATION.md`, `docs/DECISIONS.md` (D-022), `docs/PHASE_4_M1B_STAGE_4_IMPLEMENTATION_REPORT.md`, `docs/DEVELOPMENT_STATUS.md`, `docs/PHASE_4_M1B_FINAL_CLOSEOUT_AUDIT.md`.
 
 ## 1. Scope
 
@@ -180,6 +180,8 @@ Payload (all keys required; summary keys may be `null` to clear):
 
 ## 6. Owner manual black-box procedure (disposable database only)
 
+Owner-reported completion evidence: 23/23 `followup-update` assertions passed, including all `followup-update` cases. This is owner-reported evidence and was not independently re-executed or witnessed by the coding agent; the procedure below is retained for reference and repeat verification. See `docs/PHASE_4_M1B_FINAL_CLOSEOUT_AUDIT.md`.
+
 Use a new temp directory and a disposable database; never use `%LOCALAPPDATA%\RIO\state.db`.
 
 1. Start the runtime with an isolated disposable database, experience enabled, and no model provider required:
@@ -318,11 +320,11 @@ Audit events are content-free: `experience.deleted:<operationId>`, `experience.d
 
 ## 9. Remaining limitations
 
-- Owner manual black-box acceptance has not been performed by the coding agent; the procedure above is the supplied owner check.
+- Owner manual black-box acceptance was reported by the owner as 23/23 `followup-update` assertions passed, including all `followup-update` cases (owner-reported evidence, not independently re-executed or witnessed by the coding agent; no acceptance transcript was stored in the repository). The procedure above remains available for repeat verification.
 - Continuation tokens/cursors are intentionally runtime-instance-bound: the HMAC-SHA-256 key is generated in memory per store/runtime instance, never persisted, and invalidates outstanding cursors on runtime restart or key rotation. There is no cross-restart cursor continuity.
 - No retrievable prior summary text/version history exists inside schema v2; audit retains only content-free hashes, changed field names and operation metadata.
 - No UI/CLI client, experience-create IPC or follow-up-create IPC exists in Stage 4.
 - Expiry-by-time and completed/dismissed follow-up retention cleanup remain future M5/retention work; `expired` is system-owned and never IPC-settable.
 - Heavy multi-process SQLite contention stress is not separately covered; targeted concurrent correction, follow-up update and delete/update race tests are covered on disposable databases.
 - The two pre-existing opt-in tests (live-model placeholder and section 11.8 real-database acceptance harness) remain skipped unless separately enabled and are not part of Stage 4 verification.
-- M1b is not marked complete until owner manual acceptance of Stage 4 and remaining M1b work/approval are completed; M2-M6 remain unauthorized.
+- Phase 4 M1b is accepted and complete for its approved scope (supporting evidence: `docs/PHASE_4_M1B_FINAL_CLOSEOUT_AUDIT.md`). Documented limitations above remain in place and were not fixed by closeout. Phase 4 M1c and M2-M6 remain unauthorized.
