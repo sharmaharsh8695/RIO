@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>Rio.ModelEval</AssemblyName>
+    <RootNamespace>Rio.ModelEval</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Update="benchmark-v1.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

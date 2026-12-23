@@ -1,6 +1,6 @@
 # RIO — Capability and Tool System Principles
 
-This document describes intended behaviour; it does not authorize implementation of tools yet.
+This document describes intended behaviour; it does not authorize implementation of tools yet. The architecture and Phase 1 tool boundary are detailed in `docs/architecture/FINAL_ARCHITECTURE.md` and `docs/architecture/PHASE_1_SPECIFICATION.md`.
 
 ## 1. Core rule
 

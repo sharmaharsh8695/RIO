@@ -1,0 +1,10 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" />
+    <ProjectReference Include="..\Rio.Agent\Rio.Agent.csproj" />
+    <ProjectReference Include="..\Rio.Contracts\Rio.Contracts.csproj" />
+    <ProjectReference Include="..\Rio.Core\Rio.Core.csproj" />
+    <ProjectReference Include="..\Rio.Experience\Rio.Experience.csproj" />
+    <ProjectReference Include="..\Rio.Memory\Rio.Memory.csproj" />
+  </ItemGroup>
+</Project>

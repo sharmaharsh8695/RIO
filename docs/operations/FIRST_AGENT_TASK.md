@@ -1,6 +1,6 @@
 # First Coding-Agent Task — Read-Only Repository and Environment Audit
 
-This is the only task authorized at the initial stage. It is an inspection task, not an implementation task.
+This was the only task authorized at the initial discovery stage. It was an inspection task, not an implementation task. Phase 0 architecture work supersedes this initial-stage restriction; implementation still requires an owner-approved phase specification.
 
 ## Instructions
 

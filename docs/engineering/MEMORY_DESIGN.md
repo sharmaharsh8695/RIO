@@ -1,6 +1,6 @@
 # RIO — Memory and Context Design Principles
 
-This is a design brief, not an approved storage implementation.
+This is a design brief. The Phase 0 architecture proposes SQLite for initial local task/runtime persistence; it does not yet approve or implement a durable-memory schema. See `docs/architecture/FINAL_ARCHITECTURE.md` and `docs/DECISIONS.md`.
 
 ## 1. Separate context from memory
 
@@ -54,4 +54,4 @@ Track token/context budgets and summarize completed task steps while preserving 
 
 ## 6. Open decisions
 
-Storage engine, schema, embedding model, vector search, retention periods, encryption, backup, and memory extraction policy are not yet selected.
+Embedding model/vector search remain deferred. Memory schema, retention periods, encryption, backup, and memory extraction policy remain unapproved; storage format proposal is SQLite. No transcript-to-memory promotion is in Phase 1.

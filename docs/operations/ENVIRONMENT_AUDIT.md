@@ -6,14 +6,16 @@ Collect facts about the existing Windows development environment and Ollama inst
 
 This audit must be read-only. It must not install, update, remove, download, or configure software.
 
-## Owner-reported baseline
+## Owner-reported baseline at initial audit
 
 - Windows 11 Home.
 - Ryzen 7 7000-series CPU.
 - 16 GB RAM.
 - NVIDIA RTX 2050, 4 GB dedicated VRAM.
 - Ollama installed.
-- Model inventory unknown.
+- Model inventory was unknown at the time; a later owner instruction reports Qwen3.5 4B downloaded with model storage on D:. This newer report has not been independently rechecked.
+
+See `docs/TECH_STACK.md` for observed audit facts and provenance. Do not interpret the initial audit as a current inventory.
 
 ## Audit checklist
 

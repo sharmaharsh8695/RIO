@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>Rio.AgentEval</AssemblyName>
+    <RootNamespace>Rio.AgentEval</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Update="tools.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="scenarios.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

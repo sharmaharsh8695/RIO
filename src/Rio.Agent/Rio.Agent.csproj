@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\Rio.Contracts\Rio.Contracts.csproj" />
+  </ItemGroup>
+</Project>

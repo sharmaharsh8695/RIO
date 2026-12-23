@@ -17,7 +17,7 @@ Use least privilege, explicit capability scopes, visible approvals, auditability
 
 ## 3. Permission levels (initial policy proposal)
 
-The exact policy will be refined before implementation.
+The proposed risk classes and approval lifecycle are detailed in `docs/architecture/FINAL_ARCHITECTURE.md`. Exact capability scopes and approval UX must be approved before implementation.
 
 - **Read-only low risk:** permitted only within explicitly approved locations and scopes.
 - **Routine reversible local changes:** may be pre-authorized within narrow scopes.
